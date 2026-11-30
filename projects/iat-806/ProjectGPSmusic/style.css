@@ -62,9 +62,63 @@ button:hover {
 }
 
 #map {
+  position: relative;
   min-height: 560px;
   border-right: 2px solid black;
   background: white;
+}
+
+.song-form-panel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1100;
+  width: 300px;
+  max-width: calc(100% - 32px);
+  padding: 16px;
+  border: 2px solid black;
+  background: white;
+  box-shadow: 3px 3px 0 black;
+}
+
+#song-form-panel[hidden] {
+  display: none;
+}
+
+#song-form h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+#song-form label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#song-form input,
+#song-form textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid black;
+  border-radius: 0;
+  font: inherit;
+}
+
+#song-form textarea {
+  resize: vertical;
+}
+
+.song-form-error {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.song-form-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .leaflet-container {

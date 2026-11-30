@@ -151,7 +151,9 @@ function showRegion(region) {
       icon: noteIcon,
     });
     let tooltip = document.createElement("span");
-    tooltip.textContent = song.title;
+    tooltip.textContent = song.artist
+      ? song.title + " - " + song.artist
+      : song.title;
     marker.bindTooltip(tooltip);
     marker.on("click", function () {
       if (deleteMode) {
@@ -176,13 +178,18 @@ function showSong(song) {
 
   title.textContent = song.title;
   text.textContent = song.text;
-  link.href = youtubeLink(song.title);
+  link.href = youtubeLink(song.title + " " + (song.artist || ""));
   link.target = "_blank";
   link.rel = "noopener";
   link.textContent = "Open in YouTube Music";
 
   infoBox.innerHTML = "";
   infoBox.appendChild(title);
+  if (song.artist) {
+    let artist = document.createElement("p");
+    artist.textContent = "Artist: " + song.artist;
+    infoBox.appendChild(artist);
+  }
   infoBox.appendChild(text);
   infoBox.appendChild(link);
 }
@@ -193,24 +200,51 @@ function addSong() {
   }
 
   deleteMode = false;
-  let title = prompt("Enter the song title and artist:");
-  if (!title || title.trim() === "") {
+  document.getElementById("song-form-error").hidden = true;
+  document.getElementById("song-form-panel").hidden = false;
+  document.getElementById("song-artist").focus();
+}
+
+function closeSongForm() {
+  document.getElementById("song-form").reset();
+  document.getElementById("song-form-error").hidden = true;
+  document.getElementById("song-form-panel").hidden = true;
+  document.getElementById("add-song-button").focus();
+}
+
+function saveSong(event) {
+  event.preventDefault();
+  if (!currentRegion) {
     return;
   }
 
-  let text = prompt("Enter a short song description:");
-  if (text === null) {
+  let artist = document.getElementById("song-artist").value.trim();
+  let title = document.getElementById("song-title").value.trim();
+  let information = document
+    .getElementById("song-information")
+    .value.trim();
+  if (!artist || !title || !information) {
+    document.getElementById("song-form-error").hidden = false;
+    if (!artist) {
+      document.getElementById("song-artist").focus();
+    } else if (!title) {
+      document.getElementById("song-title").focus();
+    } else {
+      document.getElementById("song-information").focus();
+    }
     return;
   }
 
   let center = map.getCenter();
   let zoom = map.getZoom();
   currentRegion.songs.push({
-    title: title.trim(),
-    text: text.trim(),
+    artist: artist,
+    title: title,
+    text: information,
     lat: center.lat,
     lng: center.lng,
   });
+  closeSongForm();
   showRegion(currentRegion);
   map.setView(center, zoom);
 }
@@ -224,13 +258,26 @@ function deleteSong() {
 
 document.getElementById("add-song-button").addEventListener("click", addSong);
 document.getElementById("delete-song-button").addEventListener("click", deleteSong);
+document
+  .getElementById("song-form")
+  .addEventListener("submit", saveSong);
+document
+  .getElementById("cancel-song-button")
+  .addEventListener("click", closeSongForm);
 
 document.getElementById("back-button").addEventListener("click", function () {
+  if (!document.getElementById("song-form-panel").hidden) {
+    closeSongForm();
+  }
   showOverview();
 });
 
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape" && currentRegion) {
+    if (!document.getElementById("song-form-panel").hidden) {
+      closeSongForm();
+      return;
+    }
     showOverview();
   }
 });
