@@ -43,7 +43,7 @@ let regions = [
     lng: -63.575,
     text: "The Halifax harbour region.",
     songs: [
-      { title: "Barrett's Privateers - Stan Rogers", text: "A fictional privateer sails from Nova Scotia to the Caribbean on a disastrous voyage. The surviving sailor returns years later to Halifax; the city's harbour is named directly in the song.", lat: 44.6488, lng: -63.5752 },
+      { title: "Barrett's Privateers - Stan Rogers", text: "A  privateer sails from Nova Scotia to the Caribbean on a disastrous voyage. The surviving sailor returns years later to Halifax; the city's harbour is named directly in the song.", lat: 44.6488, lng: -63.5752 },
       { title: "Working Man - Rita MacNeil", text: "A song describing the life of a working-class individuals in the Glace Bay coal pitts.", lat: 44.648, lng: -63.575 },
       { title: "Ordinary Day - Great Big Sea", text: "An upbeat Atlantic song.", lat: 44.67, lng: -63.54 },
       { title: "Coastline - Old Man Luedecke", text: "A modern folk song.", lat: 44.62, lng: -63.63 },
@@ -76,7 +76,7 @@ let regions = [
     text: "Cape Breton Island.",
     songs: [
       { title: "Rise Again - The Rankin Family", text: "Written by Leon Dubinsky for a Cape Breton stage musical, this song speaks to the island's economic hardship, migration, and the strength of home, family, and music.", lat: 46.1382, lng: -60.1942 },
-      { title: "Song for the Mira - Allister MacGillivray", text: "This song celebrates the Mira River landscape on Cape Breton Island. The river runs near Marion Bridge", lat: 45.9746, lng: -60.2272 },
+      { title: "Song for the Mira - Allister MacGillivray", text: "This song celebrates the Mira River landscape on Cape Breton Island. The river has been a common vacation and recreation area for generations", lat: 45.9746, lng: -60.2272 },
       { title: "Mull River Shuffle - The Rankin Family", text: "A Cape Breton fiddle tune named for Mull River, near Mabou in Inverness County. The marker is placed at the river.", lat: 45.9994, lng: -61.3718 },
       { title: "Cape Breton Fiddler - Natalie MacMaster", text: "The tune celebrates Cape Breton's fiddle tradition. Natalie MacMaster is a Cape Breton fiddler", lat: 46.140, lng: -60.195 },
       { title: "Sleeping Maggie - Ashley MacIsaac", text: "A Cape Breton fiddle tune.", lat: 46.140, lng: -60.195 },
