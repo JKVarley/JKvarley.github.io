@@ -3,11 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lab 09</title>
+    <title>A partner in Rhyme</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Lab 09</h1>
+    <h1>Lab 09 - a co-writing partner for songs in various genres and lyrical styles. 
+    
+    I went with Ollama, just because I had heard lots about it and had never used it. I had always wanted to play with the more powerful AI agents, and this was a good excuse to install it and toy around.  I head been following the news about things like openclaw, but watching these agents crawl through the internet and my system was eye-opening.  
+
+  const prompt = `
+  You are helping write an original song one line at a time.
+  The tone or genre is:
+  ${tone}
+  The artist or band reference is:
+  ${style}
+  Use the artist or band only as musical inspiration. imitate their
+  distinctive style but Keep the song original.
+  Here are the lyrics so far:
+  ${lyrics.join("\n")}
+  Write exactly one new lyric line that follows the last line.
+  Do not repeat a line or add any labels, comments, or explanations. Just write the lyric based on the previous lyrics. Try to make the rhythm and rhyhme scheme genre-appropriate.
+    
+    </h1>
 
     <!-- Replace this page with your own app. -->
       <ul>
