@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Song</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <p><a href="index.html">← All examples</a></p>
+    <h1>Write a song together</h1>
+
+    <!-- Only for OpenRouter. Paste your key here. Never type it into your code: this site is on GitHub. -->
+    <!--<input id="key" type="password" placeholder="OpenRouter API key (sk-or-...)" />  -->
+
+    <input id="tone" placeholder="Tone or genre (gentle folk)" />
+    <input id="style" placeholder="Artist or Band" />
+    <input id="lyric" placeholder="Write one lyric line" />
+    <button id="send">Send lyric</button>
+
+    <pre id="output">Write a lyric line to start.</pre>
+
+    <!-- Where the model runs. Keep ONE of these three lines. -->
+
+    
+  
+  <!--<script src="openrouter.js"></script>-->
+    <script src="ollama.js"></script> 
+    <!-- <script type="module" src="webllm.js"></script> -->
+
+    <script src="song.js"></script>
+  </body>
+</html>
