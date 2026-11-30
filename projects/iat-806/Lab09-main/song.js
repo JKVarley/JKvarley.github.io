@@ -2,6 +2,7 @@ let lyrics = [];
 
 document.querySelector("#send").addEventListener("click", async () => {
   const tone = document.querySelector("#tone").value;
+  const style = document.querySelector("#style").value;
   const lyric = document.querySelector("#lyric").value.trim();
   const output = document.querySelector("#output");
 
@@ -16,10 +17,14 @@ document.querySelector("#send").addEventListener("click", async () => {
   You are helping write an original song one line at a time.
   The tone or genre is:
   ${tone}
+  The artist or band reference is:
+  ${style}
+  Use the artist or band only as musical inspiration. imitate their
+  distinctive style but Keep the song original.
   Here are the lyrics so far:
   ${lyrics.join("\n")}
   Write exactly one new lyric line that follows the last line.
-  Do not repeat a line or add a label or explanation.
+  Do not repeat a line or add any labels, comments, or explanations. Just write the lyric based on the previous lyrics. Try to make the rhythm and rhyhme scheme genre-appropriate.
   `;
 
   output.textContent = "Thinking...\n\n" + lyrics.join("\n\n");
