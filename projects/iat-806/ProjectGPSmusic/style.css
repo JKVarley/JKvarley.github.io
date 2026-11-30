@@ -17,9 +17,17 @@ main {
 
 header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 12px;
+}
+
+.header-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 h1,
@@ -71,6 +79,26 @@ button:hover {
 .note-icon {
   border: 0;
   background: transparent;
+}
+
+.region-label-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+}
+
+.region-label {
+  padding: 1px 5px;
+  border: 1px solid black;
+  background: white;
+  color: black;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .note-marker {

@@ -14,14 +14,18 @@
     <main>
       <header>
         <h1 id="page-title">Nova Scotia Sound Map</h1>
-        <button id="back-button" type="button" hidden>Back to map</button>
+        <div class="header-buttons">
+          <button id="add-song-button" type="button" hidden>Add song</button>
+          <button id="delete-song-button" type="button" hidden>Delete song</button>
+          <button id="back-button" type="button" hidden>Back to provincial map</button>
+        </div>
       </header>
 
       <section class="layout">
         <div id="map" aria-label="Interactive Leaflet map of Nova Scotia"></div>
         <aside id="info-box">
           <h2>Explore the map</h2>
-          <p>Choose a musical note to open a region.</p>
+          <p>Click on a region to explore its music.</p>
         </aside>
       </section>
     </main>
