@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nova Scotia Music Map</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 id="page-title">Nova Scotia Sound Map</h1>
+        <div class="header-buttons">
+          <button id="add-song-button" type="button" hidden>Add song</button>
+          <button id="delete-song-button" type="button" hidden>Delete song</button>
+          <button id="back-button" type="button" hidden>Back to provincial map</button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <div id="map" aria-label="Interactive Leaflet map of Nova Scotia">
+          <div
+            id="song-form-panel"
+            class="song-form-panel"
+            role="dialog"
+            aria-labelledby="song-form-title"
+            hidden
+          >
+            <form id="song-form" aria-labelledby="song-form-title">
+              <h2 id="song-form-title">Add a song</h2>
+              <label for="song-artist">Artist</label>
+              <input id="song-artist" name="artist" type="text" />
+              <label for="song-title">Song</label>
+              <input id="song-title" name="title" type="text" />
+              <label for="song-information">Information</label>
+              <textarea
+                id="song-information"
+                name="information"
+                rows="4"
+              ></textarea>
+              <p id="song-form-error" class="song-form-error" role="alert" hidden>
+                Please fill in all three fields.
+              </p>
+              <div class="song-form-buttons">
+                <button type="submit">Add song</button>
+                <button id="cancel-song-button" type="button">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <aside id="info-box">
+          <h2>Explore the map</h2>
+          <p>Click on a region to explore its music.</p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
