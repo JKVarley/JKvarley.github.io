@@ -22,7 +22,10 @@
     <main>
       <section id="app-panel">
         <header>
-          <h1 id="page-title">Sound Grounds</h1>
+          <div class="brand">
+            <h1 id="page-title" class="visually-hidden">Sound Grounds</h1>
+            <img class="site-banner" src="soundgroundsbanner.png" alt="" />
+          </div>
           <div class="header-buttons">
             <p id="database-status" class="database-status" role="status" aria-live="polite">
               Loading songs...
@@ -42,6 +45,8 @@
             </button>
           </div>
         </header>
+
+        <div class="staff-accent" aria-hidden="true"></div>
 
         <section class="layout">
           <div id="map" aria-label="Interactive Leaflet map of Nova Scotia">
