@@ -15,43 +15,9 @@ main {
   padding: 20px;
 }
 
-#login-panel[hidden],
 #app-panel[hidden],
 #seed-songs-button[hidden] {
   display: none;
-}
-
-.auth-panel {
-  max-width: 400px;
-  margin: 10vh auto;
-  padding: 24px;
-  border: 2px solid black;
-}
-
-.auth-panel label {
-  display: block;
-  margin: 12px 0 4px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.auth-panel input {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid black;
-  border-radius: 0;
-  font: inherit;
-}
-
-.auth-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.auth-panel .error {
-  font-weight: bold;
 }
 
 header {

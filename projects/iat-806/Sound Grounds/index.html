@@ -20,38 +20,7 @@
   </head>
   <body>
     <main>
-      <section id="login-panel" class="auth-panel" aria-labelledby="login-title">
-        <h1 id="login-title">Sound Grounds</h1>
-        <p id="auth-status" role="status" aria-live="polite">
-          Connect to Firebase to sign in.
-        </p>
-        <form id="login-form">
-          <label for="login-email">Email</label>
-          <input
-            id="login-email"
-            name="email"
-            type="email"
-            autocomplete="username"
-            required
-          />
-          <label for="login-password">Password</label>
-          <input
-            id="login-password"
-            name="password"
-            type="password"
-            autocomplete="current-password"
-            required
-          />
-          <div class="auth-buttons">
-            <button id="login-button" type="submit" disabled>Sign in</button>
-            <button id="forgot-password-button" type="button" disabled>
-              Forgot password?
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <section id="app-panel" hidden>
+      <section id="app-panel">
         <header>
           <h1 id="page-title">Sound Grounds</h1>
           <div class="header-buttons">
@@ -71,7 +40,6 @@
             <button id="seed-songs-button" type="button" hidden disabled>
               Import starter songs
             </button>
-            <button id="logout-button" type="button">Sign out</button>
           </div>
         </header>
 

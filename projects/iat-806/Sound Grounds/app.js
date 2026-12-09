@@ -1,12 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
-  getAuth,
-  onAuthStateChanged,
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
-  signOut,
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {
   addDoc,
   collection,
   deleteDoc,
@@ -24,9 +17,6 @@ let deleteMode = false;
 let locationWatchId = null;
 let alertedSongs = new Set();
 let database = null;
-let auth = null;
-let currentUser = null;
-let activeUserId = null;
 let unsubscribeSongs = null;
 let unsubscribeSeedState = null;
 let songsReady = false;
@@ -61,12 +51,6 @@ let noteIcon = L.divIcon({
 
 function setDatabaseStatus(message, isError) {
   let status = document.getElementById("database-status");
-  status.textContent = message;
-  status.classList.toggle("error", Boolean(isError));
-}
-
-function setAuthStatus(message, isError) {
-  let status = document.getElementById("auth-status");
   status.textContent = message;
   status.classList.toggle("error", Boolean(isError));
 }
@@ -118,7 +102,7 @@ function normalizeSongRecord(record, index) {
 
 function updateSeedButton() {
   let button = document.getElementById("seed-songs-button");
-  let shouldShow = currentUser && songsReady && songs.length === 0 && !starterSeeded;
+  let shouldShow = songsReady && songs.length === 0 && !starterSeeded;
   button.hidden = !shouldShow;
   button.disabled = !shouldShow;
 }
@@ -196,39 +180,6 @@ function subscribeToSongs() {
   );
 }
 
-function handleAuthState(user) {
-  if (!user) {
-    stopFirestoreListeners();
-    currentUser = null;
-    activeUserId = null;
-    songsReady = false;
-    starterSeeded = false;
-    songs = [];
-    selectedSongId = null;
-    deleteMode = false;
-    stopLocationAlerts("Sign in to use location alerts.");
-    setSongActionsEnabled(false);
-    document.getElementById("app-panel").hidden = true;
-    document.getElementById("login-panel").hidden = false;
-    updateSeedButton();
-    showSongs();
-    return;
-  }
-
-  if (activeUserId === user.uid) {
-    return;
-  }
-
-  currentUser = user;
-  activeUserId = user.uid;
-  document.getElementById("login-panel").hidden = true;
-  document.getElementById("app-panel").hidden = false;
-  setTimeout(function () {
-    map.invalidateSize();
-    subscribeToSongs();
-  }, 0);
-}
-
 function initializeFirebase() {
   setSongActionsEnabled(false);
   let config = window.FIREBASE_CONFIG;
@@ -239,10 +190,8 @@ function initializeFirebase() {
     !config.projectId ||
     !config.appId
   ) {
-    document.getElementById("login-button").disabled = true;
-    document.getElementById("forgot-password-button").disabled = true;
-    setAuthStatus(
-      "Firebase is not configured. Add your web app settings to firebase-config.js and publish Firestore rules.",
+    setDatabaseStatus(
+      "Firebase is not configured. Add your web app settings to firebase-config.js.",
       true,
     );
     return;
@@ -250,20 +199,13 @@ function initializeFirebase() {
 
   try {
     let app = initializeApp(config);
-    auth = getAuth(app);
     database = getFirestore(app);
-    document.getElementById("login-button").disabled = false;
-    document.getElementById("forgot-password-button").disabled = false;
-    setAuthStatus("Sign in with an account created by the project administrator.", false);
-    onAuthStateChanged(
-      auth,
-      handleAuthState,
-      function (error) {
-        setAuthStatus("Could not check sign-in status: " + error.message, true);
-      },
-    );
+    setTimeout(function () {
+      map.invalidateSize();
+      subscribeToSongs();
+    }, 0);
   } catch (error) {
-    setAuthStatus("Could not initialize Firebase: " + error.message, true);
+    setDatabaseStatus("Could not initialize Firebase: " + error.message, true);
   }
 }
 
@@ -648,65 +590,6 @@ function deleteSong() {
   showSongs();
 }
 
-async function signIn(event) {
-  event.preventDefault();
-  let button = document.getElementById("login-button");
-  button.disabled = true;
-  setAuthStatus("Signing in...", false);
-  try {
-    await signInWithEmailAndPassword(
-      auth,
-      document.getElementById("login-email").value.trim(),
-      document.getElementById("login-password").value,
-    );
-    document.getElementById("login-password").value = "";
-  } catch (error) {
-    setAuthStatus("Sign-in failed: " + error.message, true);
-  } finally {
-    button.disabled = false;
-  }
-}
-
-async function requestPasswordReset() {
-  let emailInput = document.getElementById("login-email");
-  let email = emailInput.value.trim();
-  if (!email) {
-    setAuthStatus("Enter your email address first.", true);
-    emailInput.focus();
-    return;
-  }
-
-  let button = document.getElementById("forgot-password-button");
-  button.disabled = true;
-  try {
-    await sendPasswordResetEmail(auth, email);
-    setAuthStatus("Password-reset email sent, if the account exists.", false);
-  } catch (error) {
-    setAuthStatus("Could not request a password reset: " + error.message, true);
-  } finally {
-    button.disabled = false;
-  }
-}
-
-async function signOutUser() {
-  let button = document.getElementById("logout-button");
-  button.disabled = true;
-  try {
-    await signOut(auth);
-  } catch (error) {
-    setDatabaseStatus("Could not sign out: " + error.message, true);
-  } finally {
-    button.disabled = false;
-  }
-}
-
-document.getElementById("login-form").addEventListener("submit", signIn);
-document
-  .getElementById("forgot-password-button")
-  .addEventListener("click", requestPasswordReset);
-document
-  .getElementById("logout-button")
-  .addEventListener("click", signOutUser);
 document.getElementById("add-song-button").addEventListener("click", addSong);
 document.getElementById("delete-song-button").addEventListener("click", deleteSong);
 document
