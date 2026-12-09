@@ -150,7 +150,7 @@ function subscribeToSongs() {
         setSongActionsEnabled(true);
         setDatabaseStatus(
           songs.length
-            ? "Connected. " + songs.length + " songs loaded."
+            ? "Connected."
             : "Connected. No songs are saved yet.",
           false,
         );
