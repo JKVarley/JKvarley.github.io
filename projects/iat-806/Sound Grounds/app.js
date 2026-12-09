@@ -516,6 +516,9 @@ function showSong(song) {
   }
   infoBox.appendChild(text);
   infoBox.appendChild(link);
+  if (window.matchMedia("(max-width: 760px)").matches) {
+    infoBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 }
 
 function addSong() {

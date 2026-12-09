@@ -62,10 +62,10 @@ header {
 
 .site-banner {
   display: block;
-  width: 100%;
+  width: calc(100% + 44px);
   max-width: none;
   height: clamp(76px, 8vw, 104px);
-  margin: 0 auto;
+  margin: 0 -22px;
   border: 1px solid var(--ink);
   border-radius: 12px;
   object-fit: cover;
@@ -335,6 +335,11 @@ button:disabled {
 
   header {
     padding: 16px;
+  }
+
+  .site-banner {
+    width: calc(100% + 32px);
+    margin: 0 -16px;
   }
 
   .staff-accent {
