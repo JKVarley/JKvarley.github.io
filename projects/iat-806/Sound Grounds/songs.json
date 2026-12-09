@@ -1,0 +1,146 @@
+[
+  {
+    "id": "sound-grounds-001",
+    "title": "The Parting Glass - The Wailin' Jennys",
+    "artist": null,
+    "text": "A quiet coastal song.",
+    "lat": 43.865,
+    "lng": -66.02
+  },
+  {
+    "id": "sound-grounds-002",
+    "title": "Farewell to Nova Scotia",
+    "artist": null,
+    "text": "A traditional farewell song that references the common practice of younger generations leaving the province.",
+    "lat": 43.79,
+    "lng": -66.18
+  },
+  {
+    "id": "sound-grounds-003",
+    "title": "The Mermaid - Great Big Sea",
+    "artist": null,
+    "text": "A sea song.",
+    "lat": 44.29,
+    "lng": -64.36
+  },
+  {
+    "id": "sound-grounds-004",
+    "title": "Sonny's Dream - Ron Hynes",
+    "artist": null,
+    "text": "A traditional-style ballad.",
+    "lat": 47.617,
+    "lng": -57.615
+  },
+  {
+    "id": "sound-grounds-005",
+    "title": "Barrett's Privateers - Stan Rogers",
+    "artist": null,
+    "text": "A privateer sails from Nova Scotia to the Caribbean on a disastrous voyage. The surviving sailor returns years later to Halifax; the city's harbour is named directly in the song.",
+    "lat": 44.6488,
+    "lng": -63.5752
+  },
+  {
+    "id": "sound-grounds-006",
+    "title": "Working Man - Rita MacNeil",
+    "artist": null,
+    "text": "A song describing the life of a working-class individuals in the Glace Bay coal pitts.",
+    "lat": 46.196,
+    "lng": -59.956
+  },
+  {
+    "id": "sound-grounds-007",
+    "title": "Ordinary Day - Great Big Sea",
+    "artist": null,
+    "text": "An upbeat Atlantic song.",
+    "lat": 44.67,
+    "lng": -63.54
+  },
+  {
+    "id": "sound-grounds-008",
+    "title": "Coastline - Old Man Luedecke",
+    "artist": null,
+    "text": "A modern folk song.",
+    "lat": 44.62,
+    "lng": -63.63
+  },
+  {
+    "id": "sound-grounds-009",
+    "title": "Scare the Birds - David Myles",
+    "artist": null,
+    "text": "A roots song about chasing birds on the beaches of the maritimes.",
+    "lat": 45.15,
+    "lng": -64.29
+  },
+  {
+    "id": "sound-grounds-010",
+    "title": "Home - Joel Plaskett",
+    "artist": null,
+    "text": "An Atlantic songwriter's song about growing up in a small town.",
+    "lat": 45.02,
+    "lng": -64.45
+  },
+  {
+    "id": "sound-grounds-011",
+    "title": "Four Strong Winds - Ian Tyson",
+    "artist": null,
+    "text": "A Canadian folk classic.",
+    "lat": 45.622,
+    "lng": -61.992
+  },
+  {
+    "id": "sound-grounds-012",
+    "title": "Rise Again - The Rankin Family",
+    "artist": null,
+    "text": "Written by Leon Dubinsky for a Cape Breton stage musical, this song speaks to the island's economic hardship, migration, and the strength of home, family, and music.",
+    "lat": 46.1382,
+    "lng": -60.1942
+  },
+  {
+    "id": "sound-grounds-013",
+    "title": "Song for the Mira - Allister MacGillivray",
+    "artist": null,
+    "text": "This song celebrates the Mira River landscape on Cape Breton Island. The river has been a common vacation and recreation area for generations.",
+    "lat": 45.9746,
+    "lng": -60.2272
+  },
+  {
+    "id": "sound-grounds-014",
+    "title": "Mull River Shuffle - The Rankin Family",
+    "artist": null,
+    "text": "A Cape Breton fiddle tune named for Mull River, near Mabou in Inverness County. The marker is placed at the river.",
+    "lat": 45.9994,
+    "lng": -61.3718
+  },
+  {
+    "id": "sound-grounds-015",
+    "title": "Cape Breton Fiddler - Natalie MacMaster",
+    "artist": null,
+    "text": "The tune celebrates Cape Breton's fiddle tradition. Natalie MacMaster is a Cape Breton fiddler.",
+    "lat": 46.14,
+    "lng": -60.195
+  },
+  {
+    "id": "sound-grounds-016",
+    "title": "Sleeping Maggie - Ashley MacIsaac",
+    "artist": null,
+    "text": "A Cape Breton fiddle tune.",
+    "lat": 46.14,
+    "lng": -60.195
+  },
+  {
+    "id": "sound-grounds-017",
+    "title": "Brave Wolfe - Mary Jane Lamond",
+    "artist": null,
+    "text": "A Gaelic song.",
+    "lat": 46.25,
+    "lng": -60.3
+  },
+  {
+    "id": "sound-grounds-018",
+    "title": "The Gael - Dougie MacLean",
+    "artist": null,
+    "text": "An instrumental Scottish song.",
+    "lat": 46.02,
+    "lng": -60.1
+  }
+]

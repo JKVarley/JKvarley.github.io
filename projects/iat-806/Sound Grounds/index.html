@@ -3,63 +3,123 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nova Scotia Music Map</title>
+    <title>Sound Grounds</title>
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main>
-      <header>
-        <h1 id="page-title">Nova Scotia Sound Map</h1>
-        <div class="header-buttons">
-          <button id="add-song-button" type="button" hidden>Add song</button>
-          <button id="delete-song-button" type="button" hidden>Delete song</button>
-          <button id="back-button" type="button" hidden>Back to provincial map</button>
-        </div>
-      </header>
-
-      <section class="layout">
-        <div id="map" aria-label="Interactive Leaflet map of Nova Scotia">
-          <div
-            id="song-form-panel"
-            class="song-form-panel"
-            role="dialog"
-            aria-labelledby="song-form-title"
-            hidden
-          >
-            <form id="song-form" aria-labelledby="song-form-title">
-              <h2 id="song-form-title">Add a song</h2>
-              <label for="song-artist">Artist</label>
-              <input id="song-artist" name="artist" type="text" />
-              <label for="song-title">Song</label>
-              <input id="song-title" name="title" type="text" />
-              <label for="song-information">Information</label>
-              <textarea
-                id="song-information"
-                name="information"
-                rows="4"
-              ></textarea>
-              <p id="song-form-error" class="song-form-error" role="alert" hidden>
-                Please fill in all three fields.
-              </p>
-              <div class="song-form-buttons">
-                <button type="submit">Add song</button>
-                <button id="cancel-song-button" type="button">Cancel</button>
-              </div>
-            </form>
+      <section id="login-panel" class="auth-panel" aria-labelledby="login-title">
+        <h1 id="login-title">Sound Grounds</h1>
+        <p id="auth-status" role="status" aria-live="polite">
+          Connect to Firebase to sign in.
+        </p>
+        <form id="login-form">
+          <label for="login-email">Email</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+          />
+          <label for="login-password">Password</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+          <div class="auth-buttons">
+            <button id="login-button" type="submit" disabled>Sign in</button>
+            <button id="forgot-password-button" type="button" disabled>
+              Forgot password?
+            </button>
           </div>
-        </div>
-        <aside id="info-box">
-          <h2>Explore the map</h2>
-          <p>Click on a region to explore its music.</p>
-        </aside>
+        </form>
+      </section>
+
+      <section id="app-panel" hidden>
+        <header>
+          <h1 id="page-title">Sound Grounds</h1>
+          <div class="header-buttons">
+            <p id="database-status" class="database-status" role="status" aria-live="polite">
+              Loading songs...
+            </p>
+            <div class="location-controls">
+              <button id="location-alert-button" type="button" disabled>
+                Enable location alerts
+              </button>
+              <p id="location-status" class="location-status" role="status" aria-live="polite">
+                Location alerts are off. Alerts trigger within a 10 km radius of a song location.
+              </p>
+            </div>
+            <button id="add-song-button" type="button" disabled>Add song</button>
+            <button id="delete-song-button" type="button" disabled>Delete song</button>
+            <button id="seed-songs-button" type="button" hidden disabled>
+              Import starter songs
+            </button>
+            <button id="logout-button" type="button">Sign out</button>
+          </div>
+        </header>
+
+        <section class="layout">
+          <div id="map" aria-label="Interactive Leaflet map of Nova Scotia">
+            <div
+              id="song-form-panel"
+              class="song-form-panel"
+              role="dialog"
+              aria-labelledby="song-form-title"
+              hidden
+            >
+              <form id="song-form" aria-labelledby="song-form-title">
+                <h2 id="song-form-title">Add a song</h2>
+                <p class="song-location-help">
+                  Pan and zoom so the map center is the song's location.
+                </p>
+                <label for="song-artist">Artist</label>
+                <input id="song-artist" name="artist" type="text" />
+                <label for="song-title">Song</label>
+                <input id="song-title" name="title" type="text" />
+                <label for="song-information">Information</label>
+                <textarea
+                  id="song-information"
+                  name="information"
+                  rows="4"
+                ></textarea>
+                <p id="song-form-error" class="song-form-error" role="alert" hidden>
+                  Please fill in all three fields.
+                </p>
+                <div class="song-form-buttons">
+                  <button type="submit">Add song</button>
+                  <button id="cancel-song-button" type="button">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <aside id="info-box">
+            <h2>Sound Grounds</h2>
+            <p>Zoom and pan to explore songs. Click a marker to learn more.</p>
+          </aside>
+        </section>
       </section>
     </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="app.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="firebase-config.js"></script>
+    <script type="module" src="app.js"></script>
   </body>
 </html>
