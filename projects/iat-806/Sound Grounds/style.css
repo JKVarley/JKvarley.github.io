@@ -357,10 +357,19 @@ button:disabled {
     grid-template-rows: 58vh auto;
   }
 
+  .layout.song-form-open {
+    grid-template-rows: 58vh;
+    min-height: 58vh;
+  }
+
   #map {
     min-height: 58vh;
     border-right: 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  .layout.song-form-open #info-box {
+    display: none;
   }
 
   .song-form-panel {

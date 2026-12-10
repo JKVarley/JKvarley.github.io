@@ -528,6 +528,7 @@ function addSong() {
   showSongs();
   document.getElementById("song-form-error").hidden = true;
   document.getElementById("song-form-panel").hidden = false;
+  document.querySelector(".layout").classList.add("song-form-open");
   document.getElementById("song-artist").focus();
 }
 
@@ -535,6 +536,7 @@ function closeSongForm() {
   document.getElementById("song-form").reset();
   document.getElementById("song-form-error").hidden = true;
   document.getElementById("song-form-panel").hidden = true;
+  document.querySelector(".layout").classList.remove("song-form-open");
   setMapMovementEnabled(true);
   document.getElementById("add-song-button").focus();
 }
